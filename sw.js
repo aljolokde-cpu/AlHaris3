@@ -1,4 +1,4 @@
-const CACHE_NAME = 'alhares-attendance-v1';
+const CACHE_NAME = 'alhares-attendance-v2';
 const APP_SHELL = [
   './',
   './index.html',

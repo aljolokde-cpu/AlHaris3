@@ -136,6 +136,23 @@ button:focus-visible,[data-a]:focus-visible{outline:2px solid var(--ac);outline-
  opacity:0;transform:translateY(-6px);transition:.2s;pointer-events:none}
 .net-pill.show{opacity:1;transform:translateY(0)}
 
+</style><style id="v2">
+header{background:linear-gradient(135deg,#0f766e,#053f3a);color:#fff;margin:10px 12px 8px;border-radius:22px;padding:16px 18px;box-shadow:0 10px 28px #0f766e44}
+header small{color:#ffffffbb}.cnt,.cnt span{color:#fff}.cnt span{opacity:.7}
+.prog{margin:0 26px 10px!important;height:5px}.prog i{background:linear-gradient(90deg,#2dd4bf,#4ade80)}
+.av{width:42px;height:42px;border-radius:14px;display:grid;place-items:center;color:#fff;font-weight:700;font-size:14px;flex:none;box-shadow:0 3px 8px #0003}
+.row{border-radius:16px;box-shadow:0 1px 0 var(--ln)}.row:active{transform:scale(.98)}
+nav{border-radius:22px 22px 0 0;box-shadow:0 -6px 20px #0002}
+nav svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;display:block;margin:0 auto 2px;transition:transform .25s}
+nav button.on svg{transform:translateY(-3px) scale(1.12)}
+.card{border-radius:18px}.btn{box-shadow:0 2px 8px #0f766e33}.btn.g{box-shadow:none}
+#cam .fr{border-color:#fff9;box-shadow:0 0 0 9999px #0005}
+#cam .fr::after{content:"";position:absolute;left:0;right:0;height:3px;background:#2dd4bf;box-shadow:0 0 14px #2dd4bf;animation:sl 1.5s ease-in-out infinite alternate}
+@keyframes sl{from{top:3%}to{top:95%}}
+.cf{position:fixed;left:50%;top:30%;width:8px;height:12px;border-radius:2px;z-index:50;pointer-events:none;animation:cf .9s ease-out forwards}
+@keyframes cf{to{transform:translate(var(--x),var(--y)) rotate(540deg);opacity:0}}
+#pr{display:none}
+@media print{*{-webkit-print-color-adjust:exact;print-color-adjust:exact}html,body{height:auto!important;overflow:visible!important;display:block!important;background:#fff!important;color:#000!important}body>*:not(#pr){display:none!important}#pr{display:block!important;direction:rtl;font:12px system-ui}#pr table{width:100%;border-collapse:collapse}#pr td,#pr th{border:1px solid #999;padding:4px 6px;text-align:right}#pr th{background:#0f766e;color:#fff}#pr tr.p td{background:#e7f8ef}#pr tr.a td{background:#fdeaea}.sg{margin-top:30px}}
 </style></head><body>
 <header><div><h1 id="ht">الحضور</h1><small id="hd"></small></div><div class="cnt" id="hc"></div></header>
 <div class="prog" style="margin:0 16px 8px;flex:none"><i id="hpi" style="width:0"></i></div>
@@ -451,4 +468,65 @@ try{const savedTheme=localStorage.getItem('gc-theme');if(savedTheme)document.doc
 })();
 
 render();
-</script></body></html>
+</script><script>
+/* ===== v2 layer ===== */
+const _X=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])),_col=i=>String.fromCharCode(65+i);
+const ttl=k=>k==='all'?'الموقع كله':k==='none'?'بدون شركة':k;
+const ICO={in:'<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l3 3 5-6"/></svg>',ls:'<svg viewBox="0 0 24 24"><path d="M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01"/></svg>',rp:'<svg viewBox="0 0 24 24"><path d="M5 20V10M12 20V4M19 20v-7"/></svg>',st:'<svg viewBox="0 0 24 24"><path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/></svg>'};
+function row(p,i){const a=att(today)[p.id],ini=p.name.split(/\s+/).slice(0,2).map(w=>w[0]).join('').toUpperCase();
+return`<div class="row ${a&&!selMode&&tab==='in'?'in':''} ${sel.has(p.id)?'sel':''}${anim&&i<14?' ent':''}" style="--i:${i}" data-a="row" data-id="${p.id}"><div class="av" style="background:${p.co?hue(p.co):'#8a9390'}">${esc(ini)}</div><div class="nm"><b>${esc(p.name)}</b><small>${tag(p.co)}${esc(p.role||'')} · #${p.n}${a&&tab==='in'?' · '+a:''}</small></div><div class="ck">${selMode?(sel.has(p.id)?'✓':''):ck}</div></div>`}
+let _pc=0;
+function burst(){for(let i=0;i<26;i++){const d=document.createElement('i');d.className='cf';const a=Math.random()*6.28,r=90+Math.random()*130;d.style.cssText=`--x:${Math.cos(a)*r}px;--y:${Math.sin(a)*r-60}px;background:hsl(${Math.random()*360} 80% 60%)`;document.body.appendChild(d);setTimeout(()=>d.remove(),1000)}}
+function countUp(){const el=$('#hc'),c=parseInt(el.textContent)||0,from=_pc;_pc=c;if(from===c)return;const t0=performance.now();(function st(t){const p=Math.min(1,(t-t0)/450);el.firstChild.nodeValue=Math.round(from+(c-from)*p);if(p<1)requestAnimationFrame(st)})(t0);if(c&&c===S.people.length&&from<c)burst()}
+const _h=head;head=function(){_h();document.querySelectorAll('#nv button').forEach(b=>b.insertAdjacentHTML('afterbegin',ICO[b.dataset.k]||''));countUp()};
+const _r=render;render=function(){_r();const f=$('#pf');f&&f.removeAttribute('capture')};
+const _rep=rep;rep=function(){_rep();$('#v').insertAdjacentHTML('afterbegin','<div class="bar"><button class="btn" data-a="xl" data-k="all">Excel — كل الشركات</button><button class="btn g" data-a="pdf" data-k="all">PDF — كل الشركات</button></div>')};
+/* scan */
+const cool=new Map();let torch=false,pendCode='';
+async function loop(){if(!scanOn)return;try{const r=await det.detect($('#vid')),now=Date.now();for(const x of r){const d=dig(x.rawValue);if(d.length<6||cool.get(d)>now)continue;cool.set(d,now+2500);const p=match(d);
+if(p){const a=att(today),was=a[p.id];if(!was){a[p.id]=new Date().toTimeString().slice(0,5);save();scans++}beep(1);msg((was?'مسجّل مسبقاً: ':'✓ ')+p.name,was?'':'ok')}else{beep(0);um.add(d);msg('غير موجود: '+d.slice(0,20),'no')}
+$('#cc').textContent='تم تسجيل: '+scans+(um.size?' · غير موجود: '+um.size:'');setTimeout(()=>msg('وجّه الكاميرا نحو الباركود',''),1800)}}catch(e){}raf=requestAnimationFrame(loop)}
+const _cam=cam;cam=async function(){cool.clear();torch=false;await _cam();addTools()};
+function addTools(){if(!stream)return;const tr=stream.getVideoTracks()[0],cp=tr.getCapabilities?tr.getCapabilities():{},top=document.querySelector('#cam .top');document.querySelectorAll('#cam .tl').forEach(e=>e.remove());
+if(cp.torch)top.insertAdjacentHTML('beforeend','<button class="btn g tl" data-a="tor">💡</button>');
+if(cp.zoom){const z=document.createElement('input');z.type='range';z.className='tl';z.min=cp.zoom.min;z.max=cp.zoom.max;z.step=cp.zoom.step||.1;z.value=cp.zoom.min;z.style.cssText='position:absolute;bottom:110px;inset-inline:30px;width:auto';z.oninput=()=>tr.applyConstraints({advanced:[{zoom:+z.value}]});$('#cam').appendChild(z)}}
+/* group photo: multi-scale tiles + contrast */
+async function detectAll(bm){const out=new Set(),D='BarcodeDetector'in window?new BarcodeDetector():null,w=bm.width,h=bm.height;
+if(D){const run=async(sx,sy,sw,sh,sc,fl)=>{const c=document.createElement('canvas'),f=Math.min(sc,2400/Math.max(sw,sh));c.width=sw*f|0;c.height=sh*f|0;const x=c.getContext('2d');if(fl)x.filter=fl;x.drawImage(bm,sx,sy,sw,sh,0,0,c.width,c.height);try{(await D.detect(c)).forEach(r=>out.add(r.rawValue))}catch(e){}};
+await run(0,0,w,h,1,'');await run(0,0,w,h,1,'grayscale(1) contrast(1.6)');
+for(const n of[2,3]){const tw=w/n*1.25,th=h/n*1.25;for(let i=0;i<n;i++)for(let j=0;j<n;j++){const sx=i*(w-tw)/(n-1),sy=j*(h-th)/(n-1);await run(sx,sy,tw,th,2,'');if(n===3)await run(sx,sy,tw,th,2,'grayscale(1) contrast(1.8)')}}}
+if('TextDetector'in window){try{(await new TextDetector().detect(bm)).forEach(x=>out.add(x.rawValue))}catch(e){}}return out}
+async function photo(f){if(!f)return;if(!('BarcodeDetector'in window)&&!('TextDetector'in window))return toast('هذا المتصفح لا يدعم قراءة الصور — استخدم Chrome على أندرويد');toast('جارٍ تحليل الصورة…');let bm;try{bm=await createImageBitmap(f)}catch(e){return toast('تعذر قراءة الصورة')}
+const codes=await detectAll(bm),A=att(today),now=new Date().toTimeString().slice(0,5),seen=new Set(),fresh=[],dup=[],unk=new Set();
+codes.forEach(c=>{const d=dig(c);if(d.length<6)return;const p=match(d);if(!p){unk.add(d);return}if(seen.has(p.id))return;seen.add(p.id);if(A[p.id])dup.push(p);else{A[p.id]=now;fresh.push(p)}});
+save();lastPh=fresh.map(p=>p.id);beep(fresh.length>0);render();
+sheet(`<h3 style="margin:0 0 8px">نتيجة الصورة</h3>`+(unk.size+fresh.length+dup.length?`<div class="mu" style="margin-bottom:8px">سُجّل ${fresh.length} · مسجّل سابقاً ${dup.length} · غير موجود ${unk.size}</div>`:`<div class="empty">لم تُقرأ أي أكواد. قرّب الصورة، وأضئ الهويات، واجعل الباركود/QR واضحاً.</div>`)+fresh.map(p=>`<div class="card" dir="ltr" style="padding:10px;color:var(--ok)">✓ ${esc(p.name)}</div>`).join('')+dup.map(p=>`<div class="card mu" dir="ltr" style="padding:10px">• ${esc(p.name)}</div>`).join('')+(unk.size?`<h3 style="margin:12px 0 8px;color:var(--dn)">ليسوا في القائمة (${unk.size})</h3>`+[...unk].map(d=>`<div class="card" dir="ltr" style="padding:10px;display:flex;gap:8px;align-items:center"><span style="flex:1">${esc(d)}</span><button class="btn" style="padding:6px 12px" data-a="addu" data-k="${esc(d)}">+ إضافة</button></div>`).join(''):'')+(fresh.length?`<div class="bar"><button class="btn g" data-a="undo">تراجع</button></div>`:''))}
+/* reports */
+function tbl(k){const A=S.att[rd]||{},P=S.people.filter(p=>k==='all'||(k==='none'?!p.co:p.co===k)).sort(SORT.co);return{H:['#','الاسم','الشركة','الدور','الوقت','الحالة'],R:P.map((p,i)=>[i+1,p.name,p.co||'-',p.role||'-',A[p.id]||'',A[p.id]?'حاضر':'غائب']),P,n:P.filter(p=>A[p.id]).length}}
+function rtb(k){const t=tbl(k),tsv=[t.H,...t.R].map(r=>r.join('\t')).join('\n');
+sheet(`<h3 style="margin:0 0 4px">${esc(ttl(k))} — ${rd}</h3><div class="mu" style="margin-bottom:8px">حاضر ${t.n} · غائب ${t.P.length-t.n}</div><div style="overflow-x:auto"><table style="width:100%;border-collapse:collapse;font-size:12px;white-space:nowrap">${t.R.map(r=>`<tr style="border-top:1px solid var(--ln);color:${r[5]==='حاضر'?'var(--ok)':'var(--dn)'}">${r.map(c=>`<td dir="auto" style="padding:5px 6px">${esc(c)}</td>`).join('')}</tr>`).join('')}</table></div><textarea id="tx" readonly style="position:absolute;opacity:0;height:1px;min-height:0;pointer-events:none">${esc(tsv)}</textarea><div class="bar" style="margin-top:12px"><button class="btn" data-a="xl" data-k="${esc(k)}">Excel (.xlsx)</button><button class="btn" data-a="pdf" data-k="${esc(k)}">PDF / طباعة</button></div><div class="bar"><button class="btn g" data-a="cpy">نسخ</button><button class="btn g" data-a="sh2">مشاركة</button></div>`)}
+const crcT=(()=>{const t=[];for(let n=0;n<256;n++){let c=n;for(let k=0;k<8;k++)c=c&1?0xEDB88320^(c>>>1):c>>>1;t[n]=c>>>0}return t})(),crc=b=>{let c=-1;for(let i=0;i<b.length;i++)c=crcT[(c^b[i])&255]^(c>>>8);return(~c)>>>0};
+function zipB(files){const E=new TextEncoder(),parts=[],cen=[];let off=0;for(const[n,s]of files){const nb=E.encode(n),d=E.encode(s),cc=crc(d),l=new DataView(new ArrayBuffer(30));l.setUint32(0,0x04034b50,true);l.setUint16(4,20,true);l.setUint16(6,0x0800,true);l.setUint16(12,0x21,true);l.setUint32(14,cc,true);l.setUint32(18,d.length,true);l.setUint32(22,d.length,true);l.setUint16(26,nb.length,true);parts.push(new Uint8Array(l.buffer),nb,d);
+const c=new DataView(new ArrayBuffer(46));c.setUint32(0,0x02014b50,true);c.setUint16(4,20,true);c.setUint16(6,20,true);c.setUint16(8,0x0800,true);c.setUint16(14,0x21,true);c.setUint32(16,cc,true);c.setUint32(20,d.length,true);c.setUint32(24,d.length,true);c.setUint16(28,nb.length,true);c.setUint32(42,off,true);cen.push(new Uint8Array(c.buffer),nb);off+=30+nb.length+d.length}
+const cl=cen.reduce((s,x)=>s+x.length,0),e=new DataView(new ArrayBuffer(22));e.setUint32(0,0x06054b50,true);e.setUint16(8,files.length,true);e.setUint16(10,files.length,true);e.setUint32(12,cl,true);e.setUint32(16,off,true);return new Blob([...parts,...cen,new Uint8Array(e.buffer)],{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'})}
+function shXml(H,R){const w=[5,34,24,18,9,9],cell=(v,r,c,s)=>typeof v==='number'?`<c r="${_col(c)}${r}" s="${s}"><v>${v}</v></c>`:`<c r="${_col(c)}${r}" t="inlineStr" s="${s}"><is><t>${_X(v)}</t></is></c>`;
+return`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><sheetViews><sheetView rightToLeft="1" workbookViewId="0"><pane ySplit="1" topLeftCell="A2" activePane="bottomLeft" state="frozen"/></sheetView></sheetViews><cols>${w.map((x,i)=>`<col min="${i+1}" max="${i+1}" width="${x}" customWidth="1"/>`).join('')}</cols><sheetData><row r="1">${H.map((h,c)=>cell(h,1,c,1)).join('')}</row>${R.map((r,i)=>`<row r="${i+2}">${r.map((v,c)=>cell(v,i+2,c,r[5]==='حاضر'?2:3)).join('')}</row>`).join('')}</sheetData><autoFilter ref="A1:F${R.length+1}"/></worksheet>`}
+const STY='<styleSheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><fonts count="2"><font><sz val="11"/><name val="Calibri"/></font><font><b/><sz val="11"/><color rgb="FFFFFFFF"/><name val="Calibri"/></font></fonts><fills count="5"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill><fill><patternFill patternType="solid"><fgColor rgb="FF0F766E"/></patternFill></fill><fill><patternFill patternType="solid"><fgColor rgb="FFD1FAE5"/></patternFill></fill><fill><patternFill patternType="solid"><fgColor rgb="FFFEE2E2"/></patternFill></fill></fills><borders count="1"><border><left/><right/><top/><bottom/><diagonal/></border></borders><cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs><cellXfs count="4"><xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0"/><xf numFmtId="0" fontId="1" fillId="2" borderId="0" xfId="0" applyFont="1" applyFill="1" applyAlignment="1"><alignment horizontal="center"/></xf><xf numFmtId="0" fontId="0" fillId="3" borderId="0" xfId="0" applyFill="1"/><xf numFmtId="0" fontId="0" fillId="4" borderId="0" xfId="0" applyFill="1"/></cellXfs></styleSheet>';
+function dl(b,n){const u=URL.createObjectURL(b),a=document.createElement('a');a.href=u;a.download=n;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),4000)}
+function xlsx(k){const ks=k==='all'?['all',...S.companies,'none']:[k],sh=[],used=new Set();ks.forEach(c=>{const t=tbl(c);if(!t.P.length&&c!=='all')return;let n=ttl(c).replace(/[\[\]:*?\/\\]/g,'').slice(0,31);while(used.has(n))n=n.slice(0,28)+'_'+used.size;used.add(n);sh.push([n,t])});
+const NS='xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"',H='<?xml version="1.0" encoding="UTF-8" standalone="yes"?>',RT='http://schemas.openxmlformats.org/officeDocument/2006/relationships',PK='http://schemas.openxmlformats.org/package/2006/relationships';
+dl(zipB([['[Content_Types].xml',H+`<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/><Override PartName="/xl/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.styles+xml"/>${sh.map((_,i)=>`<Override PartName="/xl/worksheets/sheet${i+1}.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/>`).join('')}</Types>`],
+['_rels/.rels',H+`<Relationships xmlns="${PK}"><Relationship Id="rId1" Type="${RT}/officeDocument" Target="xl/workbook.xml"/></Relationships>`],
+['xl/workbook.xml',H+`<workbook ${NS} xmlns:r="${RT}"><sheets>${sh.map(([n],i)=>`<sheet name="${_X(n)}" sheetId="${i+1}" r:id="rId${i+1}"/>`).join('')}</sheets></workbook>`],
+['xl/_rels/workbook.xml.rels',H+`<Relationships xmlns="${PK}">${sh.map((_,i)=>`<Relationship Id="rId${i+1}" Type="${RT}/worksheet" Target="worksheets/sheet${i+1}.xml"/>`).join('')}<Relationship Id="rId${sh.length+1}" Type="${RT}/styles" Target="styles.xml"/></Relationships>`],
+['xl/styles.xml',H+STY],...sh.map(([,t],i)=>[`xl/worksheets/sheet${i+1}.xml`,shXml(t.H,t.R)])]),`attendance-${ttl(k)}-${rd}.xlsx`.replace(/\s+/g,'_'));toast('تم تنزيل ملف Excel')}
+function pdf(k){const ks=k==='all'?['all',...S.companies,'none']:[k];let h='',n=0;ks.forEach(c=>{const t=tbl(c);if(!t.P.length)return;h+=`<section style="${n++?'page-break-before:always':''}"><h2>${esc(ttl(c))}</h2><p>التاريخ: ${rd} — حاضر ${t.n} من ${t.P.length}</p><table><tr>${t.H.map(x=>`<th>${x}</th>`).join('')}</tr>${t.R.map(r=>`<tr class="${r[5]==='حاضر'?'p':'a'}">${r.map(x=>`<td>${esc(x)}</td>`).join('')}</tr>`).join('')}</table><div class="sg">توقيع المسؤول: ______________</div></section>`});
+let el=$('#pr');if(!el){el=document.createElement('div');el.id='pr';document.body.appendChild(el)}el.innerHTML=h;closeSh();setTimeout(()=>window.print(),200)}
+document.addEventListener('click',e=>{const t=e.target.closest('[data-a]');if(!t)return;const a=t.dataset.a,k=t.dataset.k;
+if(a==='addu'){edit(0);$('#ei').value=k;pendCode=k}
+else if(a==='saveP'&&pendCode){const p=S.people[S.people.length-1];if(p&&dig(p.eid)===dig(pendCode)){att(today)[p.id]=new Date().toTimeString().slice(0,5);save();pendCode='';render()}}
+else if(a==='tor'&&stream){torch=!torch;stream.getVideoTracks()[0].applyConstraints({advanced:[{torch}]}).catch(()=>{})}
+else if(a==='xl')xlsx(k);else if(a==='pdf')pdf(k)});
+render();
+</script>
+</body></html>
