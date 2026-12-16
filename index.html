@@ -8,8 +8,8 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="الحضور">
 <link rel="manifest" href="./manifest.webmanifest">
-<link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png">
-<link rel="apple-touch-icon" href="./icons/icon-192.png">
+<link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png">
+<link rel="apple-touch-icon" href="./icon-192.png">
 <style>
 :root{--bg:#f3f1ec;--sf:#fff;--tx:#1c2321;--mu:#6b7572;--ln:#e3e0d8;--ac:#0f766e;--ac2:#d6efeb;--ok:#15803d;--dn:#b91c1c;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 @media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#141918;--sf:#1e2523;--tx:#e8eeec;--mu:#93a09c;--ln:#2d3633;--ac:#2dd4bf;--ac2:#173a36;--ok:#4ade80;--dn:#f87171}}
@@ -58,7 +58,7 @@ textarea{min-height:150px;direction:ltr;font-size:13px}
 #cam .msg{position:absolute;bottom:calc(30px + env(safe-area-inset-bottom,0px));inset-inline:16px;background:#000b;color:#fff;border-radius:14px;padding:12px;text-align:center}
 #cam .msg.ok{background:#15803dee}#cam .msg.no{background:#b91c1cee}
 #toast{position:fixed;bottom:calc(84px + env(safe-area-inset-bottom,0px));left:50%;transform:translate(-50%,20px);background:var(--tx);color:var(--bg);padding:9px 16px;border-radius:99px;opacity:0;transition:.25s;z-index:40;pointer-events:none}#toast.on{opacity:1;transform:translate(-50%,0)}
-.row.ent{animation:ri .4s both;animation-delay:calc(var(--i)*22ms)}@keyframes ri{from{opacity:0;transform:translateY(12px)}}.fab.p{inset-inline-start:auto;inset-inline-end:16px;background:var(--sf);color:var(--tx);border:1px solid var(--ln)}
+.row.ent{animation:none}@keyframes ri{from{opacity:0;transform:translateY(12px)}}.fab.p{inset-inline-start:auto;inset-inline-end:16px;background:var(--sf);color:var(--tx);border:1px solid var(--ln)}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 
 /* ===== Premium redesign layer ===== */
@@ -71,7 +71,7 @@ textarea{min-height:150px;direction:ltr;font-size:13px}
 body{position:relative;isolation:isolate;background:
  radial-gradient(ellipse at 12% 8%,rgba(40,180,135,.13),transparent 38%),
  radial-gradient(ellipse at 90% 82%,rgba(34,122,116,.13),transparent 42%),var(--bg);
- transition:background .35s,color .25s}
+ transition:background .22s ease,color .22s ease}
 body:before,body:after{content:"";position:fixed;z-index:-1;pointer-events:none;border-radius:50%;filter:blur(2px);opacity:.55}
 body:before{width:48vw;height:48vw;min-width:240px;min-height:240px;top:-20vw;inset-inline-start:-15vw;background:radial-gradient(circle,var(--glow),transparent 68%);animation:ambientA 18s ease-in-out infinite alternate}
 body:after{width:55vw;height:55vw;min-width:260px;min-height:260px;bottom:-28vw;inset-inline-end:-20vw;background:radial-gradient(circle,rgba(51,145,190,.12),transparent 68%);animation:ambientB 22s ease-in-out infinite alternate}
@@ -81,8 +81,8 @@ header{padding:calc(15px + env(safe-area-inset-top,0px)) 17px 12px;align-items:c
 h1{font-size:clamp(20px,5vw,25px);letter-spacing:-.5px}
 header small{display:block;margin-top:4px}
 .cnt{font-size:clamp(25px,7vw,32px);text-shadow:0 0 22px var(--glow)}
-main{padding:4px 13px 22px;scroll-behavior:smooth;overscroll-behavior:contain}
-main>*{animation:pageIn .34s cubic-bezier(.2,.8,.2,1) both}
+main{padding:4px 13px 22px;scroll-behavior:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+main>*{animation:none}
 @keyframes pageIn{from{opacity:0;transform:translateY(9px)}to{opacity:1;transform:translateY(0)}}
 .prog{height:7px;border-radius:20px;background:var(--ln);box-shadow:inset 0 1px 3px #0002}
 .prog i{background:linear-gradient(90deg,var(--ac),#8df0c6);box-shadow:0 0 14px var(--glow)}
@@ -90,12 +90,12 @@ nav{background:color-mix(in srgb,var(--sf) 88%,transparent);backdrop-filter:blur
 nav button{padding:13px 2px 11px;font-weight:550;transition:color .22s,transform .22s}
 nav button:active{transform:scale(.91)}
 nav button.on{color:var(--ac)}
-input,select,textarea{border-radius:15px;background:var(--sf);border-color:var(--ln);box-shadow:0 3px 12px #00000008;transition:border-color .2s,box-shadow .2s,transform .2s}
+input,select,textarea{border-radius:15px;background:var(--sf);border-color:var(--ln);box-shadow:0 3px 12px #00000008;transition:border-color .18s ease,box-shadow .18s ease}
 input:focus,select:focus,textarea:focus{outline:0;border-color:var(--ac);box-shadow:0 0 0 3px var(--glow)}
 .chips{padding:10px 0 12px;gap:8px}
 .chip{border-radius:30px;padding:8px 14px;background:var(--sf);border-color:var(--ln);box-shadow:0 3px 10px #00000008}
 .chip.on{background:var(--ac);color:#06251b;border-color:var(--ac);box-shadow:0 5px 16px var(--glow)}
-.row{border-radius:17px;padding:11px 12px;margin-bottom:8px;background:var(--sf);border-color:var(--ln);box-shadow:0 4px 14px #00000009;min-height:62px;backdrop-filter:blur(10px);transition:transform .18s,border-color .2s,background .2s,box-shadow .2s}
+.row{border-radius:17px;padding:11px 12px;margin-bottom:8px;background:var(--sf);border-color:var(--ln);box-shadow:0 4px 14px #00000009;min-height:62px;backdrop-filter:blur(10px);transition:transform .16s ease,border-color .18s ease,background .18s ease,box-shadow .18s ease}
 .row:active{transform:scale(.985);box-shadow:0 2px 8px #0002}
 .row.in{background:var(--ac2);border-color:color-mix(in srgb,var(--ac) 48%,var(--ln))}
 .no{background:var(--ac2);color:var(--ac);font-weight:750}
@@ -348,7 +348,7 @@ return`<div class="card" data-a="rx" data-k="${esc(k)}"><div style="display:flex
 $('#rd').onchange=e=>{rd=e.target.value||today;if(!/^\d{4}-\d{2}-\d{2}$/.test(rd))rd=today;rep()}}
 function set(){$('#v').innerHTML=`<div class="card"><b>التطبيق والتثبيت</b>
  <p class="mu" style="font-size:13px;margin:7px 0">ثبّت التطبيق على الشاشة الرئيسية ليعمل كتطبيق مستقل. يلزم فتحه أول مرة عبر رابط HTTPS.</p>
- <div class="bar"><button class="btn" data-a="install">تثبيت التطبيق</button><button class="btn g" data-a="updateApp">التحقق من التحديث</button></div>
+ <div class="bar"><button class="btn" data-a="install">تثبيت التطبيق</button></div>
  <small class="mu" id="pwaStatus">حالة التطبيق: جارٍ الفحص…</small>
 </div>
 <div class="card"><b>المظهر</b><div class="bar"><button class="btn g" data-a="theme">تبديل الوضع الفاتح / الداكن</button></div></div>
@@ -448,18 +448,13 @@ try{const savedTheme=localStorage.getItem('gc-theme');if(savedTheme)document.doc
    deferred.userChoice.then(r=>{if(r.outcome==='accepted')banner.classList.remove('show');deferred=null;window.__pwaPrompt=null});
  });
  dismiss.addEventListener('click',()=>{banner.classList.remove('show');sessionStorage.setItem('hideInstall','1')});
+ document.addEventListener('click',e=>{const b=e.target.closest('[data-a="install"]');if(!b||b.id==='installBtn')return;if(!deferred){toast('استخدم قائمة المتصفح ثم إضافة إلى الشاشة الرئيسية');return}deferred.prompt();deferred.userChoice.then(r=>{if(r.outcome==='accepted')banner.classList.remove('show');deferred=null;window.__pwaPrompt=null})});
  if(standalone()&&status)status.textContent='حالة التطبيق: مثبت ويعمل كتطبيق مستقل';
  else if(status)status.textContent=location.protocol==='https:'?'حالة التطبيق: جاهز للتثبيت':'حالة التطبيق: يحتاج استضافة HTTPS للتثبيت';
  if('serviceWorker' in navigator && (location.protocol==='https:'||location.hostname==='localhost')){
    window.addEventListener('load',()=>{
      navigator.serviceWorker.register('./sw.js').then(reg=>{
        if(status)status.textContent=standalone()?'حالة التطبيق: مثبت ويعمل دون إنترنت':'حالة التطبيق: جاهز للتثبيت والعمل دون إنترنت';
-       reg.addEventListener('updatefound',()=>{
-         const worker=reg.installing;
-         if(worker)worker.addEventListener('statechange',()=>{
-           if(worker.state==='installed'&&navigator.serviceWorker.controller)toast('يتوفر تحديث جديد — أعد فتح التطبيق');
-         });
-       });
      }).catch(()=>{if(status)status.textContent='تعذر تفعيل التخزين دون إنترنت'});
    });
  }else if(status&&location.protocol!=='https:'&&location.hostname!=='localhost'){
@@ -476,7 +471,7 @@ const ICO={in:'<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="
 function row(p,i){const a=att(today)[p.id],ini=p.name.split(/\s+/).slice(0,2).map(w=>w[0]).join('').toUpperCase();
 return`<div class="row ${a&&!selMode&&tab==='in'?'in':''} ${sel.has(p.id)?'sel':''}${anim&&i<14?' ent':''}" style="--i:${i}" data-a="row" data-id="${p.id}"><div class="av" style="background:${p.co?hue(p.co):'#8a9390'}">${esc(ini)}</div><div class="nm"><b>${esc(p.name)}</b><small>${tag(p.co)}${esc(p.role||'')} · #${p.n}${a&&tab==='in'?' · '+a:''}</small></div><div class="ck">${selMode?(sel.has(p.id)?'✓':''):ck}</div></div>`}
 let _pc=0;
-function burst(){for(let i=0;i<26;i++){const d=document.createElement('i');d.className='cf';const a=Math.random()*6.28,r=90+Math.random()*130;d.style.cssText=`--x:${Math.cos(a)*r}px;--y:${Math.sin(a)*r-60}px;background:hsl(${Math.random()*360} 80% 60%)`;document.body.appendChild(d);setTimeout(()=>d.remove(),1000)}}
+function burst(){/* Confetti disabled to keep attendance feedback calm. */}
 function countUp(){const el=$('#hc'),c=parseInt(el.textContent)||0,from=_pc;_pc=c;if(from===c)return;const t0=performance.now();(function st(t){const p=Math.min(1,(t-t0)/450);el.firstChild.nodeValue=Math.round(from+(c-from)*p);if(p<1)requestAnimationFrame(st)})(t0);if(c&&c===S.people.length&&from<c)burst()}
 const _h=head;head=function(){_h();document.querySelectorAll('#nv button').forEach(b=>b.insertAdjacentHTML('afterbegin',ICO[b.dataset.k]||''));countUp()};
 const _r=render;render=function(){_r();const f=$('#pf');f&&f.removeAttribute('capture')};
@@ -530,3 +525,17 @@ else if(a==='xl')xlsx(k);else if(a==='pdf')pdf(k)});
 render();
 </script>
 </body></html>
+
+<style id="calm-polish">
+:root{--motion-fast:150ms;--motion-base:190ms}
+button,.chip,.row,.card,input,select,textarea{touch-action:manipulation}
+button,.chip{transition:background-color var(--motion-base) ease,color var(--motion-base) ease,border-color var(--motion-base) ease,box-shadow var(--motion-base) ease,transform var(--motion-fast) ease}
+button:focus-visible,.chip:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
+.row:active{transform:scale(.992)}
+.card{transition:border-color var(--motion-base) ease,background-color var(--motion-base) ease}
+#sh{transition:opacity var(--motion-base) ease}
+#toast{transition:opacity var(--motion-base) ease,transform var(--motion-base) ease}
+.install-banner.show{animation:none}
+.net-pill{transition:opacity var(--motion-base) ease,transform var(--motion-base) ease}
+@media(prefers-reduced-motion:reduce){body:before,body:after{animation:none!important}*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;transition-duration:.01ms!important}}
+</style>
