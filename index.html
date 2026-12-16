@@ -1,0 +1,454 @@
+<!doctype html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><title>سجل الحضور</title>
+<meta name="claude:search" content="Site attendance check-in app in Arabic for gate security. Search workers by name or ID, scan barcodes with the camera, assign company and role, bulk edit, and see per-company daily reports. Looks like a clean mobile attendance tracker.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#081513">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="الحضور">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png">
+<link rel="apple-touch-icon" href="./icons/icon-192.png">
+<style>
+:root{--bg:#f3f1ec;--sf:#fff;--tx:#1c2321;--mu:#6b7572;--ln:#e3e0d8;--ac:#0f766e;--ac2:#d6efeb;--ok:#15803d;--dn:#b91c1c;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#141918;--sf:#1e2523;--tx:#e8eeec;--mu:#93a09c;--ln:#2d3633;--ac:#2dd4bf;--ac2:#173a36;--ok:#4ade80;--dn:#f87171}}
+:root[data-theme="dark"]{--bg:#141918;--sf:#1e2523;--tx:#e8eeec;--mu:#93a09c;--ln:#2d3633;--ac:#2dd4bf;--ac2:#173a36;--ok:#4ade80;--dn:#f87171}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;margin:0}body{background:var(--bg);color:var(--tx);font:15px/1.4 system-ui,"Segoe UI",Tahoma,sans-serif;display:flex;flex-direction:column;overflow:hidden}
+header{padding:14px 16px 8px;display:flex;align-items:end;justify-content:space-between}
+h1{font-size:20px;margin:0}header small{color:var(--mu)}
+.cnt{font-size:26px;font-weight:700;color:var(--ac);line-height:1}.cnt span{font-size:14px;color:var(--mu);font-weight:400}
+main{flex:1;overflow:auto;padding:0 12px 16px}
+nav{display:flex;background:var(--sf);border-top:1px solid var(--ln);padding-bottom:env(safe-area-inset-bottom,0px)}
+nav button{flex:1;border:0;background:none;color:var(--mu);padding:11px 0;font:inherit;font-size:12px;position:relative;transition:color .2s}
+nav button.on{color:var(--ac);font-weight:600}nav button.on::before{content:"";position:absolute;top:0;left:30%;right:30%;height:3px;background:var(--ac);border-radius:0 0 3px 3px;animation:g .25s}
+@keyframes g{from{left:50%;right:50%}}
+input,select,textarea{width:100%;background:var(--sf);color:var(--tx);border:1px solid var(--ln);border-radius:12px;padding:12px;font:inherit}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--ac);border-color:transparent}
+textarea{min-height:150px;direction:ltr;font-size:13px}
+.chips{display:flex;gap:6px;overflow-x:auto;padding:8px 0;scrollbar-width:none}
+.chip{flex:none;border:1px solid var(--ln);background:var(--sf);color:var(--tx);border-radius:99px;padding:6px 12px;font:inherit;font-size:13px;transition:.15s}
+.chip.on{background:var(--ac);color:var(--bg);border-color:var(--ac)}
+.row{display:flex;align-items:center;gap:12px;background:var(--sf);border:1px solid var(--ln);border-radius:14px;padding:10px 12px;margin-bottom:7px;transition:background .25s,border-color .25s}
+.row.in{background:var(--ac2);border-color:var(--ac)}.row.pop{animation:p .35s}
+@keyframes p{40%{transform:scale(.97)}100%{transform:scale(1)}}
+.row.sel{outline:2px solid var(--ac)}
+.no{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font-size:12px;font-weight:600;background:var(--ln);flex:none}
+.nm{flex:1;min-width:0}.nm b{display:block;font-weight:600;direction:ltr;text-align:right;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.nm small{color:var(--mu);font-size:12px}
+.tag{display:inline-block;padding:1px 7px;border-radius:6px;font-size:11px;color:#fff;margin-inline-end:4px}
+.ck{width:34px;height:34px;border-radius:50%;border:2px solid var(--ln);display:grid;place-items:center;flex:none;transition:.2s}
+.in .ck{background:var(--ok);border-color:var(--ok)}.ck svg{width:18px;stroke:#fff;fill:none;stroke-width:3;stroke-dasharray:24;stroke-dashoffset:24;transition:stroke-dashoffset .3s}.in .ck svg{stroke-dashoffset:0}
+.fab{position:fixed;inset-inline-start:16px;bottom:calc(76px + env(safe-area-inset-bottom,0px));background:var(--ac);color:var(--bg);border:0;border-radius:99px;padding:14px 20px;font:inherit;font-weight:600;box-shadow:0 6px 18px #0004;transition:transform .15s}.fab:active{transform:scale(.94)}
+.btn{border:0;background:var(--ac);color:var(--bg);border-radius:12px;padding:12px 16px;font:inherit;font-weight:600;transition:transform .12s}.btn:active{transform:scale(.96)}
+.btn.g{background:var(--sf);color:var(--tx);border:1px solid var(--ln)}.btn.d{background:var(--dn);color:#fff}
+.bar{display:flex;gap:8px;margin:8px 0}.bar>*{flex:1}
+.card{background:var(--sf);border:1px solid var(--ln);border-radius:14px;padding:14px;margin-bottom:10px}
+.prog{height:6px;background:var(--ln);border-radius:9px;margin:8px 0;overflow:hidden}.prog i{display:block;height:100%;background:var(--ok);border-radius:9px;transition:width .5s}
+.mu{color:var(--mu)}.empty{text-align:center;padding:40px 16px;color:var(--mu)}
+#sh{position:fixed;inset:0;background:#0007;display:none;align-items:end;z-index:20}#sh.on{display:flex;animation:f .2s}
+#sh>div{background:var(--bg);width:100%;max-height:88%;overflow:auto;border-radius:20px 20px 0 0;padding:16px 16px calc(16px + env(safe-area-inset-bottom,0px));animation:u .25s}
+@keyframes u{from{transform:translateY(40%)}}@keyframes f{from{opacity:0}}
+#sh label{display:block;margin:10px 0 4px;color:var(--mu);font-size:13px}
+#cam{position:fixed;inset:0;background:#000;z-index:30;display:none;flex-direction:column}#cam.on{display:flex}
+#cam video{flex:1;width:100%;object-fit:cover;min-height:0}
+#cam .fr{position:absolute;inset:25% 10%;border:3px solid #fff8;border-radius:18px;pointer-events:none}
+#cam .top{position:absolute;top:calc(12px + env(safe-area-inset-top,0px));inset-inline:12px;display:flex;justify-content:space-between;color:#fff}
+#cam .msg{position:absolute;bottom:calc(30px + env(safe-area-inset-bottom,0px));inset-inline:16px;background:#000b;color:#fff;border-radius:14px;padding:12px;text-align:center}
+#cam .msg.ok{background:#15803dee}#cam .msg.no{background:#b91c1cee}
+#toast{position:fixed;bottom:calc(84px + env(safe-area-inset-bottom,0px));left:50%;transform:translate(-50%,20px);background:var(--tx);color:var(--bg);padding:9px 16px;border-radius:99px;opacity:0;transition:.25s;z-index:40;pointer-events:none}#toast.on{opacity:1;transform:translate(-50%,0)}
+.row.ent{animation:ri .4s both;animation-delay:calc(var(--i)*22ms)}@keyframes ri{from{opacity:0;transform:translateY(12px)}}.fab.p{inset-inline-start:auto;inset-inline-end:16px;background:var(--sf);color:var(--tx);border:1px solid var(--ln)}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+/* ===== Premium redesign layer ===== */
+:root{
+ --bg:#081513;--sf:rgba(17,35,31,.88);--tx:#edf8f3;--mu:#9bb2a9;--ln:rgba(168,210,192,.14);
+ --ac:#55e0b4;--ac2:rgba(51,196,150,.13);--ok:#48d69b;--dn:#ff7180;
+ --glow:rgba(65,224,177,.16);--shadow:0 14px 38px rgba(0,0,0,.24)
+}
+:root[data-theme="light"]{--bg:#f2f7f4;--sf:rgba(255,255,255,.91);--tx:#172923;--mu:#71847b;--ln:rgba(32,82,61,.13);--ac:#087f62;--ac2:#e0f5eb;--ok:#16875d;--dn:#c43e52;--glow:rgba(8,127,98,.12);--shadow:0 12px 30px rgba(28,70,51,.09)}
+body{position:relative;isolation:isolate;background:
+ radial-gradient(ellipse at 12% 8%,rgba(40,180,135,.13),transparent 38%),
+ radial-gradient(ellipse at 90% 82%,rgba(34,122,116,.13),transparent 42%),var(--bg);
+ transition:background .35s,color .25s}
+body:before,body:after{content:"";position:fixed;z-index:-1;pointer-events:none;border-radius:50%;filter:blur(2px);opacity:.55}
+body:before{width:48vw;height:48vw;min-width:240px;min-height:240px;top:-20vw;inset-inline-start:-15vw;background:radial-gradient(circle,var(--glow),transparent 68%);animation:ambientA 18s ease-in-out infinite alternate}
+body:after{width:55vw;height:55vw;min-width:260px;min-height:260px;bottom:-28vw;inset-inline-end:-20vw;background:radial-gradient(circle,rgba(51,145,190,.12),transparent 68%);animation:ambientB 22s ease-in-out infinite alternate}
+@keyframes ambientA{to{transform:translate(22vw,18vh) scale(1.18)}}
+@keyframes ambientB{to{transform:translate(-16vw,-15vh) scale(1.12)}}
+header{padding:calc(15px + env(safe-area-inset-top,0px)) 17px 12px;align-items:center}
+h1{font-size:clamp(20px,5vw,25px);letter-spacing:-.5px}
+header small{display:block;margin-top:4px}
+.cnt{font-size:clamp(25px,7vw,32px);text-shadow:0 0 22px var(--glow)}
+main{padding:4px 13px 22px;scroll-behavior:smooth;overscroll-behavior:contain}
+main>*{animation:pageIn .34s cubic-bezier(.2,.8,.2,1) both}
+@keyframes pageIn{from{opacity:0;transform:translateY(9px)}to{opacity:1;transform:translateY(0)}}
+.prog{height:7px;border-radius:20px;background:var(--ln);box-shadow:inset 0 1px 3px #0002}
+.prog i{background:linear-gradient(90deg,var(--ac),#8df0c6);box-shadow:0 0 14px var(--glow)}
+nav{background:color-mix(in srgb,var(--sf) 88%,transparent);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border-top:1px solid var(--ln);padding-bottom:env(safe-area-inset-bottom,0px);box-shadow:0 -8px 30px #00000012}
+nav button{padding:13px 2px 11px;font-weight:550;transition:color .22s,transform .22s}
+nav button:active{transform:scale(.91)}
+nav button.on{color:var(--ac)}
+input,select,textarea{border-radius:15px;background:var(--sf);border-color:var(--ln);box-shadow:0 3px 12px #00000008;transition:border-color .2s,box-shadow .2s,transform .2s}
+input:focus,select:focus,textarea:focus{outline:0;border-color:var(--ac);box-shadow:0 0 0 3px var(--glow)}
+.chips{padding:10px 0 12px;gap:8px}
+.chip{border-radius:30px;padding:8px 14px;background:var(--sf);border-color:var(--ln);box-shadow:0 3px 10px #00000008}
+.chip.on{background:var(--ac);color:#06251b;border-color:var(--ac);box-shadow:0 5px 16px var(--glow)}
+.row{border-radius:17px;padding:11px 12px;margin-bottom:8px;background:var(--sf);border-color:var(--ln);box-shadow:0 4px 14px #00000009;min-height:62px;backdrop-filter:blur(10px);transition:transform .18s,border-color .2s,background .2s,box-shadow .2s}
+.row:active{transform:scale(.985);box-shadow:0 2px 8px #0002}
+.row.in{background:var(--ac2);border-color:color-mix(in srgb,var(--ac) 48%,var(--ln))}
+.no{background:var(--ac2);color:var(--ac);font-weight:750}
+.ck{background:color-mix(in srgb,var(--sf) 75%,transparent)}
+.card{border-radius:19px;background:var(--sf);border-color:var(--ln);box-shadow:var(--shadow);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);padding:16px}
+.btn,.fab{border-radius:14px;box-shadow:0 7px 18px var(--glow);position:relative;overflow:hidden;touch-action:manipulation}
+.btn{background:linear-gradient(135deg,var(--ac),color-mix(in srgb,var(--ac) 70%,#b4ffe0));color:#06251b}
+.btn.g{background:var(--sf);color:var(--tx);border:1px solid var(--ln);box-shadow:none}
+.btn.d{background:var(--dn);color:white}
+.btn:active,.fab:active{transform:scale(.95);filter:brightness(1.08)}
+.fab{bottom:calc(82px + env(safe-area-inset-bottom,0px));padding:14px 19px}
+#sh{backdrop-filter:blur(7px);-webkit-backdrop-filter:blur(7px)}
+#sh>div{border:1px solid var(--ln);border-bottom:0;background:var(--bg);box-shadow:0 -18px 50px #0004}
+#sh.on>div{animation:sheetUp .32s cubic-bezier(.18,.85,.25,1)}
+@keyframes sheetUp{from{transform:translateY(70px);opacity:.6}to{transform:translateY(0);opacity:1}}
+#toast{backdrop-filter:blur(12px);box-shadow:0 8px 28px #0004}
+#cam .fr{box-shadow:0 0 0 999px #0005,0 0 25px #fff5;animation:framePulse 2s ease-in-out infinite}
+@keyframes framePulse{50%{border-color:#55e0b4;box-shadow:0 0 0 999px #0005,0 0 25px #55e0b477}}
+#cam .msg{backdrop-filter:blur(12px)}
+button{cursor:pointer;touch-action:manipulation}
+button:focus-visible,[data-a]:focus-visible{outline:2px solid var(--ac);outline-offset:3px}
+.empty{padding:48px 18px}
+@media(min-width:650px){main{width:min(760px,100%);margin-inline:auto}header{width:min(760px,100%);margin-inline:auto}.prog{width:min(728px,calc(100% - 32px));margin-inline:auto!important}.row{padding:13px 16px}.card{padding:20px}}
+@media(max-width:360px){header{padding-inline:12px}main{padding-inline:9px}.row{gap:8px;padding:9px}.nm b{font-size:13px}.chip{padding:7px 11px;font-size:12px}.fab{padding:12px 15px}}
+@media(prefers-reduced-motion:reduce){body:before,body:after{animation:none!important}main>*{animation:none!important}}
+
+
+/* PWA install and connection status */
+.install-banner{display:none;position:fixed;z-index:15;top:calc(8px + env(safe-area-inset-top,0px));inset-inline:12px;
+ background:var(--sf);border:1px solid var(--ln);border-radius:16px;padding:10px 12px;box-shadow:var(--shadow);
+ align-items:center;gap:10px;backdrop-filter:blur(16px)}
+.install-banner.show{display:flex;animation:pageIn .25s ease-out}
+.install-banner .ib-copy{flex:1;min-width:0;font-size:12px;color:var(--mu)}
+.install-banner .ib-copy b{display:block;color:var(--tx);font-size:13px}
+.install-banner button{border:0;border-radius:11px;background:var(--ac);color:#06251b;padding:8px 12px;font:inherit;font-weight:700}
+.net-pill{position:fixed;z-index:12;top:calc(8px + env(safe-area-inset-top,0px));inset-inline-start:12px;
+ background:var(--sf);border:1px solid var(--ln);border-radius:30px;padding:5px 9px;font-size:10px;color:var(--mu);
+ opacity:0;transform:translateY(-6px);transition:.2s;pointer-events:none}
+.net-pill.show{opacity:1;transform:translateY(0)}
+
+</style></head><body>
+<header><div><h1 id="ht">الحضور</h1><small id="hd"></small></div><div class="cnt" id="hc"></div></header>
+<div class="prog" style="margin:0 16px 8px;flex:none"><i id="hpi" style="width:0"></i></div>
+<main id="v"></main>
+<nav id="nv"></nav><div id="sh"><div id="shc"></div></div>
+<div id="cam"><video id="vid" playsinline muted></video><div class="fr"></div><div class="top"><b id="cc"></b><button class="btn g" data-a="camx">إغلاق</button></div><div class="msg" id="cm">وجّه الكاميرا نحو الباركود</div></div>
+<div id="toast"></div>
+<div class="install-banner" id="installBanner">
+ <div class="ib-copy"><b>ثبّت تطبيق الحضور</b><span>وصول أسرع وتشغيل مستقل دون إنترنت</span></div>
+ <button id="installBtn" type="button">تثبيت</button>
+ <button id="dismissInstall" type="button" aria-label="إغلاق" style="background:transparent;color:var(--mu);padding:6px">×</button>
+</div>
+<div class="net-pill" id="netPill">غير متصل — يعمل محلياً</div>
+<script>
+const $=s=>document.querySelector(s),esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const DEFR=['LABOR','STAFF','SUPERVISOR','MACHINE OPERATOR'],DEF=['BOU CHALHOUB','TOUQ','CAPITAL ENGINEERING','MAN ENTERPRISE','MATRIX','MAREVER','VERTIX STEEL'];
+const PRE=`Muhamad Ullah Janoor 784-1996-5667960-4
+Muhamad Rizwan Arif Hussain 784-1990-9297281-1
+Abdulrazzak Kedir Fako 784-1999-3452100-8
+Anton Danushan Ketheeswaran 784-2003-1342603-1
+Thayanithy arulthasan jeyanthiran 784-1996-8388408-6
+Hamza Rafique Muhamad Rafique 784-2003-8124420-9
+Hussen Mohamaed Dawud 784-1996-9458346-1
+Abdul Sattar Gulam Rasul 784-1996-4723334-7
+Muhamad Waqar Nisar Ahmed 784-1998-2959682-6
+Saida Khan Habib Ulah 784-1993-5197073-8
+Muhamad Wahab Zahid Iqbal 784-2005-9586607-8
+Semaw Eshetu Fentaw 784-1981-6705082-6
+Muhamaed Touqeer Khan Faqeer Muhamad Khan 784-1977-6463463-6
+Noraiz Ahmed Muhamad fazal 784-2005-5516149-4
+Muhamad Ashir Muhamad Siddique 784-1991-0703963-0
+Muhamad Zabair Ghulam Mustafa 784-2003-6484590-7
+Hassan Llyas Muhammad Llyas 784-1997-5133425-3
+Muhamad Afzal Muhamad Saaed 784-2005-8645371-2
+Beytadin Kasim Bedaso 784-2000-6640398-9
+Ali Raza Muhamad Azam 784-2003-7846209-5
+Mir Zaiq Amjad Amjad Tanvir 784-1998-9290858-5
+Abdullatif Jemal Asebelo 784-1992-6694601-3
+Iftikhar Khan Noor Rahman 784-1998-0384704-7
+Muhamad akbar Gul Muhamad Khan 784-1988-4495794-8
+Asal Jan Marjan 784-1965-9571350-2
+Rasool Zaman Rasool Badshah 784-2001-3702045-7
+Hafeezullah Yousaf Khan 784-1990-8408283-5
+Alamudin Abdo Abijihad 784-1999-9315312-3
+Nur Mohamaed Abdul Hadi 784-1980-2739414-1
+Mohamad Sakature Ali Ahmad 784-1986-7598426-8
+Chaim Mukled Miah 784-1999-4404839-8
+Mofazzal Hossen Shohag Abul Bassar 784-1985-7575959-6
+Mohsen Ahmed Mohamed Abdelmoulla 784-2002-5215350-5
+Ahmed Nserldin Mohamaed Mansour 784-1991-1319939-4
+Tarek Abdel Nasser Abdalla Abdelbaky 784-2000-9466445-3
+Anwar Assad Noshy Moussa 784-2000-4040123-2
+Mohamad Reda Abdelazim Mohamad yehya 784-2000-3328579-0
+Hussein Ahmad Mohamad Abdelkarim 784-1995-6984460-0
+Elsayed Ahemd mamaa Ahmed 784-1995-7949570-8
+Karam Hussein Ahmed Madany 784-1992-9089283-7
+Alaa Ahmed Abouelnaga Omar 784-1993-1449762-1
+Romany Kamal Hannalla rezkalla 784-2005-2983164-4
+Basem Noshi Anwar Zaki 784-2002-4111820-5
+Mostafa Ahmed Elsherniny Elbayoumy 784-2001-2225650-4
+Walid Shamradan Hassan Mohamed 784-1987-8571209-6
+Adel Helmy Mosaad Samour 784-1985-4783547-4
+Ragab Desouky Ahmed Ismaeil 784-1986-6240077-3
+Mohamad Khallaf Mabrouk Khallal 784-2002-7393425-5
+Maikel Aiad Fahim Said 784-2001-8896343-1
+Mahmoud Atef Mohamad Abdelazeem 784-2000-7942122-6
+Ahmed Mohamed Elshabrawi Abdelmoati 784-1988-9617017-6
+Mahmooud Ahmed Ismaiel Ibrahim 784-2002-6918063-2
+Amin Hahsem Amin Ahmed 784-1997-6614676-7
+Amr Ali Noureldin Osman 784-1997-4579184-0
+Khaleed ramadan Kassem Elsayed 784-2000-1265246-5
+Afzal Hossein Farid Hapary 784-1975-1547381-3
+Zia Uddin Abu Taher 784-1986-7183694-2
+Akirem Ahimed Mushike 784-2002-2854200-5
+Mohammed Abdulkadir Hiasene 784-1994-6430467-6
+Ibrahim Unus 784-2001-2708510-6
+Mohamad Iqbal Hossein Ador Kamal uddin 784-1998-5468407-5
+Issa Musah 784-1993-8859140-8
+Dulal Chandra Nath Rakal Chandra nath 784-1981-8065302-8
+David Monono Manga 784-1994-9208293-0
+Karl Dib 784-1997-4940761-7
+Georges Khoury 784-2002-5366090-4
+Nicolas Nabhan 784-1998-6245300-0
+Michel Rizk 784-1988-0951904-8
+Roman Kabanov 784-1989-3902455-4
+Christie Skaff 784-1999-3307023-9
+Elie karam 784-1993-8647580-2
+Afshan Yusuf Vasta Yusuf Abdul Razzak Vasta 784-1991-1065430-0
+Mohamed Mustafa Mohamed Garelnabi 784-1997-8340759-8
+Mohamed Hamil Atham Bawa 784-1990-0982106-9
+Noufal Kottangodan Mohammed 784-1981-0260376-2
+Shahzaib Ali Soomro Muhammad Ameen 784-1990-3578683-1
+Jaffar Ashhad 784-1994-87587474
+Omar Sherif 784-1984-53596144
+John hankash 784-1995-9508112-8
+Osama Ibraheem 101-2026-19-0041198
+Kiran Babu 784-1986-6216908-9
+Mahmoud Homsi 784-1991-7263540-3
+Yosef Mohamad Alhumseh 784-2002-8553425-9
+Fadi Shafik Alhumse 784-2002-5528563-5
+Imam Hossein Mid Abul Kalam 784-1999-4620926-1
+Mohamad Jumman Khorshid Miah 784-1988-5819464-4
+Ajmat Hossein Jamam 784-1988-2709741-5
+Chamdan Shan nashi 784-1983-3636320-9
+Mahamudul hassan Fahim Anamut Hoque 784-1996-9731905-3
+Lmsdulden Mosa Alwaw 784-1999-1805263-2
+Mohamad Hassan Mohamad hassan Humdi 784-2000-2806350-9
+Said William Wadie Mazhreh 784-1999-9513791-8
+Omar Jamal Saeb 784-1988-9863080-5
+Abanoub Emad Sedky Girigs 784-1997-5877901-3
+Shenoda Sherif Fouad Ghobrial 784-2000-5341283-7
+Mohamad Mahmoud Saaed Zarzour 784-1991-7290730-7
+Louai Ehssan Abou Samra 784-1998-8604909-9
+Amjad Khan Badam Khan 784-1990-3250513-5
+Sami Al sayed
+Mohamad Zreik
+Bahaa Al Assi
+Ahmed AL Adem
+Ousama Hammoudeh
+Hassan Al Sayed
+Naaman Al Rayes
+Georges Al Rayes
+Mohamad Audi
+Amir Haidar
+Walid Abdelshakour Mohamad Ali 784-1990-4149469-3
+Fazli Wahid Mukhtiar Ali 784-1992-4094625-3
+Usleyman Tuna keno 784-1992-5520464-8
+Zulqarnain Babar Muhamad Nazir 784-1979-1692715-1
+Ranjithkumar kumarsingham Anthonypillai 784-1983-8540372-4
+Muhamad Younis Alim Jan 784-1998-6098413-9
+Abdulrahman Zahidzoi 784-1993-5353636-2
+Adel Magdi Kased henein 784-1990-3172620-3
+Kirollos Reda Ayad Esrafil 784-2003-6189322-3
+Abdalla Mohamad Abdelhakam Ali Othman 784-1990-6953879-3
+Younan Wadie Shehata Ghaly 784-2002-2152703-7
+Seydi Abdala Luku 784-1996-6845924-3
+Mohamaed Ahmed Ibrahim Ismail 784-1990-7624938-4
+Ali Saed Hmeida Abdelsamad 784-1997-1931724-2
+Sabir Nawaz Muahmad Nawaz 784-2006-1413860-8
+Zahid Nawaz Muhamad Nawaz 784-2005-9588087-1
+Md Alamgie Mohamad Ali 784-1983-6105940-9
+Muhamad Nawaz Muhamad Lateef 784-1983-6950417-4
+Ahmad Khan Said Noor 784-2000-9223533-0
+Abedlnasser Sami Abdelnasser Moussa Abdellatif A43010480
+Mohamad Khalifa Hussein Mohamed 784-1966-9266241-7
+Mudassar Hussein Nazir Ahmad 784-1986-4731746-4
+Ahmad Naser Eddin Alissa 784-1980-3952719-1`;
+const today=new Date().toLocaleDateString('en-CA');
+let S={people:[],companies:[...DEF],att:{},nid:1};
+try{const r=localStorage.getItem('gc1');if(r)S=Object.assign(S,JSON.parse(r))}catch(e){}
+if(!Array.isArray(S.roles)||!S.roles.length)S.roles=[...DEFR];
+if(!Array.isArray(S.people))S.people=[];
+if(!S.att||typeof S.att!=='object')S.att={};
+S.people.forEach((p,i)=>{if(!p.id)p.id=i+1;if(!p.n)p.n=i+1});
+S.nid=Math.max(Number(S.nid)||1,...S.people.map(p=>(Number(p.id)||0)+1));
+const save=()=>{try{localStorage.setItem('gc1',JSON.stringify(S));return true}catch(e){toast('مساحة التخزين ممتلئة؛ أنشئ نسخة احتياطية');return false}};
+const SORT={n:(a,b)=>a.n-b.n,az:(a,b)=>a.name.localeCompare(b.name),co:(a,b)=>(a.co||'~').localeCompare(b.co||'~')||a.name.localeCompare(b.name)};let sortM='n',anim=true,lastPh=[];const um=new Set();
+let tab='in',q='',cf='all',selMode=false,sel=new Set(),rd=today,scanOn=false;
+const dig=s=>String(s||'').replace(/\D/g,'');
+const hue=c=>{let h=0;for(const ch of c||'x')h=(h*31+ch.charCodeAt(0))%360;return`hsl(${h} 45% 40%)`};
+const tag=c=>c?`<span class="tag" style="background:${hue(c)}">${esc(c)}</span>`:'<span class="tag" style="background:#888">بدون شركة</span>';
+const att=d=>S.att[d]||(S.att[d]={});
+function toast(t){const e=$('#toast');e.textContent=t;e.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>e.classList.remove('on'),1600)}
+function flt(){const k=q.trim().toLowerCase(),kd=dig(q);const r=S.people.filter(p=>(cf==='all'||(cf==='none'?!p.co:p.co===cf))&&(!k||p.name.toLowerCase().includes(k)||(kd.length>2&&dig(p.eid).includes(kd))||String(p.n)===k));return r.sort(SORT[sortM])}
+const ck='<svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7"/></svg>';
+function row(p,i){const a=att(today)[p.id];return`<div class="row ${a&&!selMode&&tab==='in'?'in':''} ${sel.has(p.id)?'sel':''}${anim&&i<14?' ent':''}" style="--i:${i}" data-a="row" data-id="${p.id}"><div class="no">${p.n}</div><div class="nm"><b>${esc(p.name)}</b><small>${tag(p.co)}${esc(p.role||'')} ${p.eid?'· '+esc(p.eid.slice(-6)):''}${a&&tab==='in'?' · '+a:''}</small></div><div class="ck">${selMode?(sel.has(p.id)?'✓':''):ck}</div></div>`}
+function sortRow(){return`<div class="chips" style="padding-bottom:0">${[['n','الأصلي'],['az','أبجدي'],['co','حسب الشركة']].map(([k,l])=>`<button class="chip ${sortM===k?'on':''}" data-a="sm" data-k="${k}">${l}</button>`).join('')}</div>`}
+function chips(){const all=[['all','الكل'],...S.companies.map(c=>[c,c]),['none','بدون شركة']];return`<div class="chips">${all.map(([k,l])=>`<button class="chip ${cf===k?'on':''}" data-a="cf" data-k="${esc(k)}">${esc(l)}</button>`).join('')}</div>`}
+function head(){const a=att(today),n=S.people.length,c=Object.keys(a).filter(id=>S.people.some(p=>p.id==id)).length;$('#hc').innerHTML=`${c}<span> / ${n}</span>`;$('#hpi').style.width=(n?c/n*100:0)+'%';$('#hd').textContent=new Date().toLocaleDateString('ar',{weekday:'long',day:'numeric',month:'long'});
+$('#nv').innerHTML=[['in','تسجيل'],['ls','القائمة'],['rp','التقارير'],['st','الإعدادات']].map(([k,l])=>`<button class="${tab===k?'on':''}" data-a="tab" data-k="${k}">${l}</button>`).join('')}
+function list(){const f=flt();$('#lst').innerHTML=f.length?f.map(row).join('')+(anim=false,''):`<div class="empty">${S.people.length?'لا نتائج':'القائمة فارغة<br><br><button class="btn" data-a="impP">تحميل قائمة العمال</button>'}</div>`}
+function render(){anim=true;head();const v=$('#v');
+if(tab==='in'||tab==='ls'){const ls=tab==='ls';
+v.innerHTML=`<input id="q" type="search" placeholder="ابحث بالاسم أو رقم الهوية أو الرقم" value="${esc(q)}" autocomplete="off">${sortRow()}${chips()}${ls?`<div class="bar"><button class="btn g" data-a="selm">${selMode?'إلغاء التحديد':'تحديد متعدد'}</button>${selMode?'<button class="btn g" data-a="sall">تحديد الكل</button><button class="btn" data-a="bulk">تعيين ('+sel.size+')</button>':'<button class="btn" data-a="add">+ إضافة</button>'}</div>`:''}<div id="lst"></div>${ls?'':'<button class="fab" data-a="cam">مسح بالكاميرا</button><button class="fab p" data-a="ph">صورة جماعية</button><input id="pf" type="file" accept="image/*" capture="environment" hidden>'}`;
+$('#q').oninput=e=>{q=e.target.value;list()};list()}
+else if(tab==='rp')rep();else set()}
+function coSel(id,v,none){return`<select id="${id}">${none?'<option value="">— بدون شركة —</option>':''}${S.companies.map(c=>`<option ${c===v?'selected':''}>${esc(c)}</option>`).join('')}</select>`}
+function roSel(id,v){return`<select id="${id}">${S.roles.map(c=>`<option ${c===v?'selected':''}>${c}</option>`).join('')}</select>`}
+function sheet(h){$('#shc').innerHTML=h;$('#sh').classList.add('on')}
+const closeSh=()=>$('#sh').classList.remove('on');
+$('#sh').onclick=e=>{if(e.target.id==='sh')closeSh()};
+function edit(id){const p=id?S.people.find(x=>x.id==id):{name:'',eid:'',co:'',role:'LABOR'};
+sheet(`<h3 style="margin:0 0 6px">${id?'تعديل':'إضافة شخص'}</h3><label>الاسم</label><input id="en" value="${esc(p.name)}" dir="ltr"><label>رقم الهوية</label><input id="ei" value="${esc(p.eid)}" dir="ltr" inputmode="numeric"><label>الشركة</label>${coSel('ec',p.co,1)}<label>الدور</label>${roSel('er',p.role)}<div class="bar" style="margin-top:16px">${id?'<button class="btn d" data-a="del" data-id="'+id+'">حذف</button>':''}<button class="btn" data-a="saveP" data-id="${id||''}">حفظ</button></div>`)}
+function bulk(){sheet(`<h3 style="margin:0 0 6px">تعيين لـ ${sel.size} شخص</h3><label>الشركة</label>${coSel('bc','',1)}<label>الدور</label><select id="br"><option value="">— بدون تغيير —</option>${S.roles.map(r=>`<option>${r}</option>`).join('')}</select><div class="bar" style="margin-top:16px"><button class="btn" data-a="saveB">تطبيق</button></div>`)}
+function parse(t){const out=[];t.split(/\n/).forEach(l=>{l=l.trim();if(!l||/^(no\.?|name)\b/i.test(l))return;const m=l.match(/\b\d{3}-\d{4}-[\d-]+\b|\b[A-Z]\d{7,9}\b/);const eid=m?m[0]:'';let n=l.replace(eid,'').replace(/^\d+[\s.)-]+/,'').replace(/\s+/g,' ').trim();if(n.length>1)out.push({name:n,eid})});return out}
+function imp(){const t=$('#it').value,co=$('#ic').value,ro=$('#ir').value,L=parse(t);let a=0;const ex=new Set(S.people.map(p=>dig(p.eid)||p.name.toLowerCase()));
+L.forEach(x=>{const k=dig(x.eid)||x.name.toLowerCase();if(ex.has(k))return;ex.add(k);S.people.push({id:S.nid++,n:S.people.length+1,name:x.name,eid:x.eid,co,role:ro});a++});save();closeSh();toast(`تمت إضافة ${a} (تخطي ${L.length-a} مكرر)`);tab='ls';render()}
+function rtxt(d,co){const a=S.att[d]||{};const P=S.people.filter(p=>co==='all'||(co==='none'?!p.co:p.co===co));const pr=P.filter(p=>a[p.id]);
+return`${co==='all'?'الموقع بالكامل':co==='none'?'بدون شركة':co} — ${d}\nالحاضرون: ${pr.length} / ${P.length}\n\n`+pr.map((p,i)=>`${i+1}. ${p.name} (${p.role||'-'}) ${a[p.id]}${co==='all'?' — '+(p.co||'-'):''}`).join('\n')+`\n\nالغائبون: ${P.length-pr.length}\n`+P.filter(p=>!a[p.id]).map(p=>'- '+p.name).join('\n')}
+function rep(){const a=S.att[rd]||{};const grp=[['all','الموقع بالكامل'],...S.companies.map(c=>[c,c]),['none','بدون شركة']];
+$('#v').innerHTML=`<input type="date" id="rd" value="${rd}" style="margin-bottom:10px">`+grp.map(([k,l])=>{const P=S.people.filter(p=>k==='all'||(k==='none'?!p.co:p.co===k));if(!P.length&&k!=='all')return'';const n=P.filter(p=>a[p.id]).length;
+return`<div class="card" data-a="rx" data-k="${esc(k)}"><div style="display:flex;justify-content:space-between"><b>${esc(l)}</b><span><b style="color:var(--ac)">${n}</b> <span class="mu">/ ${P.length}</span></span></div><div class="prog"><i style="width:${P.length?n/P.length*100:0}%"></i></div><span class="mu" style="font-size:12px">اضغط لعرض التقرير ومشاركته</span></div>`}).join('');
+$('#rd').onchange=e=>{rd=e.target.value||today;if(!/^\d{4}-\d{2}-\d{2}$/.test(rd))rd=today;rep()}}
+function set(){$('#v').innerHTML=`<div class="card"><b>التطبيق والتثبيت</b>
+ <p class="mu" style="font-size:13px;margin:7px 0">ثبّت التطبيق على الشاشة الرئيسية ليعمل كتطبيق مستقل. يلزم فتحه أول مرة عبر رابط HTTPS.</p>
+ <div class="bar"><button class="btn" data-a="install">تثبيت التطبيق</button><button class="btn g" data-a="updateApp">التحقق من التحديث</button></div>
+ <small class="mu" id="pwaStatus">حالة التطبيق: جارٍ الفحص…</small>
+</div>
+<div class="card"><b>المظهر</b><div class="bar"><button class="btn g" data-a="theme">تبديل الوضع الفاتح / الداكن</button></div></div>
+<div class="card"><b>الشركات</b><div class="chips" style="flex-wrap:wrap">${S.companies.map(c=>`<span class="chip" data-a="rmc" data-k="${esc(c)}">${esc(c)} ✕</span>`).join('')}</div><div class="bar"><input id="nc" placeholder="شركة جديدة" dir="ltr"><button class="btn" data-a="addc" style="flex:none">إضافة</button></div></div>
+<div class="card"><b>الأدوار</b><div class="chips" style="flex-wrap:wrap">${S.roles.map(c=>`<span class="chip" data-a="rmr" data-k="${esc(c)}">${esc(c)} ✕</span>`).join('')}</div><div class="bar"><input id="nr" placeholder="دور جديد" dir="ltr"><button class="btn" data-a="addr" style="flex:none">إضافة</button></div></div>
+<div class="card"><b>استيراد قائمة</b><p class="mu" style="margin:4px 0 10px">الصق الأسماء (سطر لكل شخص، مع رقم الهوية إن وجد). سيُسند الجميع لشركة ودور واحد، وتعدّل الباقي لاحقاً بالتحديد المتعدد.</p><div class="bar"><button class="btn" data-a="impP">قائمة العمال الجاهزة</button><button class="btn g" data-a="impS">لصق نص</button></div></div>
+<div class="card"><b>نسخة احتياطية</b><div class="bar"><button class="btn g" data-a="bk">نسخ / مشاركة</button><button class="btn g" data-a="rs">استرجاع</button></div></div>
+<div class="card"><button class="btn d" data-a="clr" style="width:100%">مسح حضور اليوم</button></div>`}
+function share(t){if(navigator.share){navigator.share({text:t}).catch(()=>{})}else{const e=$('#tx');e.select();try{document.execCommand('copy');toast('تم النسخ')}catch(x){toast('حدد النص وانسخه')}}}
+function match(d){if(d.length<6)return null;return S.people.find(p=>{const e=dig(p.eid);return e&&(e===d||d.includes(e)||(d.length>=9&&e.includes(d)))})||null}
+function umHtml(l){return`<h3 style="margin:0 0 8px;color:var(--dn)">غير موجودين في القائمة (${l.length})</h3>`+l.map(x=>`<div class="card" dir="ltr" style="padding:10px">${esc(x)}</div>`).join('')}
+function cpy(){const e=$('#tx');e.select();try{document.execCommand('copy');toast('تم النسخ — الصقه في Excel')}catch(x){toast('تعذر النسخ')}}
+function rtb(k){const A=S.att[rd]||{};const P=S.people.filter(p=>k==='all'||(k==='none'?!p.co:p.co===k)).sort(SORT.co);const n=P.filter(p=>A[p.id]).length;const H=['#','الاسم','الشركة','الدور','الوقت','الحالة'];const R=P.map((p,i)=>[i+1,p.name,p.co||'-',p.role||'-',A[p.id]||'',A[p.id]?'حاضر':'غائب']);const tsv=[H,...R].map(r=>r.join('\t')).join('\n');
+sheet(`<h3 style="margin:0 0 4px">${k==='all'?'الموقع بالكامل':k==='none'?'بدون شركة':esc(k)} — ${rd}</h3><div class="mu" style="margin-bottom:8px">حاضر ${n} · غائب ${P.length-n}</div><div style="overflow-x:auto"><table style="width:100%;border-collapse:collapse;font-size:12px;white-space:nowrap">${R.map(r=>`<tr style="border-top:1px solid var(--ln);color:${r[5]==='حاضر'?'var(--ok)':'var(--dn)'}">${r.map(c=>`<td dir="auto" style="padding:5px 6px">${esc(c)}</td>`).join('')}</tr>`).join('')}</table></div><textarea id="tx" readonly style="position:absolute;opacity:0;height:1px;min-height:0;pointer-events:none">${esc(tsv)}</textarea><div class="bar" style="margin-top:12px"><button class="btn" data-a="cpy">نسخ كجدول (Excel)</button><button class="btn g" data-a="sh2">مشاركة</button></div>`)}
+async function photo(f){if(!f)return;toast('جارٍ تحليل الصورة…');const codes=new Set();
+try{const bm=await createImageBitmap(f);const hb='BarcodeDetector'in window;
+if(hb){const D=new BarcodeDetector(),w=bm.width,h=bm.height,add=r=>r.forEach(x=>codes.add(x.rawValue));add(await D.detect(bm));for(const[fx,fy]of[[0,0],[.5,0],[0,.5],[.5,.5]]){const c=document.createElement('canvas');c.width=w*.6|0;c.height=h*.6|0;c.getContext('2d').drawImage(bm,w*fx*.8,h*fy*.8,w*.6,h*.6,0,0,c.width,c.height);try{add(await D.detect(c))}catch(e){}}}
+if('TextDetector'in window){try{(await new TextDetector().detect(bm)).forEach(x=>codes.add(x.rawValue))}catch(e){}}else if(!hb){toast('هذا المتصفح لا يدعم قراءة الصور — استخدم Chrome على أندرويد');return}
+}catch(e){toast('تعذر قراءة الصورة');return}
+const A=att(today),now=new Date().toTimeString().slice(0,5),seen=new Set(),fresh=[],dup=[],unk=new Set();
+codes.forEach(c=>{const d=dig(c);if(d.length<6)return;const p=match(d);if(!p){unk.add(d);return}if(seen.has(p.id))return;seen.add(p.id);if(A[p.id])dup.push(p);else{A[p.id]=now;fresh.push(p)}});
+save();lastPh=fresh.map(p=>p.id);beep(fresh.length>0);render();
+sheet(`<h3 style="margin:0 0 8px">نتيجة الصورة</h3>`+(codes.size?`<div class="mu" style="margin-bottom:8px">سُجّل ${fresh.length} · مسجّل سابقاً ${dup.length} · غير موجود ${unk.size}</div>`:`<div class="empty">لم تُقرأ أي أكواد. قرّب الصورة واجعل الباركود/QR على ظهر الهوية واضحاً.</div>`)+fresh.map(p=>`<div class="card" dir="ltr" style="padding:10px;color:var(--ok)">✓ ${esc(p.name)}</div>`).join('')+(unk.size?umHtml([...unk]):'')+(fresh.length?`<div class="bar"><button class="btn g" data-a="undo">تراجع</button></div>`:''))}
+function beep(ok){try{const c=new(window.AudioContext||window.webkitAudioContext)(),o=c.createOscillator();o.frequency.value=ok?880:220;o.connect(c.destination);o.start();o.stop(c.currentTime+.12);navigator.vibrate&&navigator.vibrate(ok?60:[80,60,80])}catch(e){}}
+let stream,det,raf,lock=0,scans=0;
+async function cam(){if(!('BarcodeDetector'in window)){toast('هذا المتصفح لا يدعم المسح — استخدم Chrome على أندرويد');return}
+try{stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:'environment'},width:{ideal:1280},height:{ideal:720}},audio:false});}catch(e){toast('اسمح بالكاميرا من إعدادات المتصفح');return}
+det=new BarcodeDetector();const v=$('#vid');v.srcObject=stream;await v.play();$('#cam').classList.add('on');scanOn=true;scans=0;um.clear();$('#cc').textContent='تم تسجيل: 0';loop()}
+function msg(t,c){const m=$('#cm');m.textContent=t;m.className='msg '+c}
+async function loop(){if(!scanOn)return;const now=Date.now();if(now>lock){try{const r=await det.detect($('#vid'));if(r.length){const d=dig(r[0].rawValue);lock=now+1800;
+const p=match(d);
+if(p){const a=att(today);const was=a[p.id];if(!was){a[p.id]=new Date().toTimeString().slice(0,5);save();scans++;$('#cc').textContent='تم تسجيل: '+scans}beep(1);msg((was?'مسجّل مسبقاً: ':'✓ ')+p.name,was?'':'ok')}else{beep(0);if(d.length>=6)um.add(d);msg('غير موجود في القائمة: '+d.slice(0,20),'no')}
+setTimeout(()=>msg('وجّه الكاميرا نحو الباركود',''),1700)}}catch(e){}}raf=requestAnimationFrame(loop)}
+function camx(){scanOn=false;cancelAnimationFrame(raf);if(stream){stream.getTracks().forEach(t=>t.stop());stream=null}const v=$('#vid');if(v)v.srcObject=null;$('#cam').classList.remove('on');render();if(um.size)sheet(umHtml([...um]))}
+document.addEventListener('change',e=>{if(e.target.id==='pf'){photo(e.target.files[0]);e.target.value=''}});
+let actionLock=false;
+document.addEventListener('click',e=>{const t=e.target.closest('[data-a]');if(!t)return;const a=t.dataset.a,id=t.dataset.id,k=t.dataset.k;
+if(t.matches('button')){t.animate?.([{transform:'scale(1)'},{transform:'scale(.96)'},{transform:'scale(1)'}],{duration:190,easing:'ease-out'});if(navigator.vibrate&&['row','saveP','saveB','cam'].includes(a))navigator.vibrate(18)}
+if(['saveP','saveB','doimp','dors'].includes(a)){if(actionLock)return;actionLock=true;setTimeout(()=>actionLock=false,650)}
+if(a==='tab'){tab=k;selMode=false;sel.clear();render()}
+else if(a==='cf'){cf=k;render()}
+else if(a==='row'){const pid=+id;if(selMode){sel.has(pid)?sel.delete(pid):sel.add(pid);render()}else if(tab==='ls')edit(pid);else{const A=att(today);A[pid]?delete A[pid]:A[pid]=new Date().toTimeString().slice(0,5);save();head();list();const r=document.querySelector(`[data-id="${pid}"]`);r&&r.classList.add('pop');navigator.vibrate&&navigator.vibrate(25)}}
+else if(a==='selm'){selMode=!selMode;sel.clear();render()}
+else if(a==='sall'){flt().forEach(p=>sel.add(p.id));render()}
+else if(a==='bulk'){sel.size?bulk():toast('حدد أشخاصاً أولاً')}
+else if(a==='saveB'){const c=$('#bc').value,r=$('#br').value;S.people.forEach(p=>{if(sel.has(p.id)){p.co=c;if(r)p.role=r}});save();closeSh();toast('تم التعيين');selMode=false;sel.clear();render()}
+else if(a==='add')edit(0);
+else if(a==='saveP'){const nm=$('#en').value.trim();if(!nm)return toast('الاسم مطلوب');const o={name:nm,eid:$('#ei').value.trim(),co:$('#ec').value,role:$('#er').value};if(id)Object.assign(S.people.find(p=>p.id==id),o);else S.people.push({id:S.nid++,n:S.people.length+1,...o});save();closeSh();toast('تم الحفظ');render()}
+else if(a==='del'){S.people=S.people.filter(p=>p.id!=id);S.people.forEach((p,i)=>p.n=i+1);save();closeSh();render()}
+else if(a==='cam')cam();else if(a==='camx')camx();
+else if(a==='rx'){rtb(k)}
+else if(a==='rx0'){const x=rtxt(rd,k);sheet(`<h3 style="margin:0 0 8px">تقرير</h3><textarea id="tx" readonly dir="rtl" style="min-height:260px">${esc(x)}</textarea><div class="bar"><button class="btn" data-a="sh2">نسخ / مشاركة</button></div>`)}
+else if(a==='sm'){sortM=k;render()}
+else if(a==='ph')$('#pf').click();
+else if(a==='cpy')cpy();
+else if(a==='undo'){const A=att(today);lastPh.forEach(i=>delete A[i]);lastPh=[];save();closeSh();render();toast('تم التراجع')}
+else if(a==='sh2')share($('#tx').value);
+else if(a==='addc'){const v=$('#nc').value.trim().toUpperCase();if(v&&!S.companies.includes(v)){S.companies.push(v);save();set()}}
+else if(a==='rmc'){if(confirm&&0){}S.companies=S.companies.filter(c=>c!==k);S.people.forEach(p=>{if(p.co===k)p.co=''});save();set();toast('حُذفت '+k)}
+else if(a==='addr'){const v=$('#nr').value.trim().toUpperCase();if(v&&!S.roles.includes(v)){S.roles.push(v);save();set()}}
+else if(a==='rmr'){if(S.roles.length<2)return toast('يجب بقاء دور واحد على الأقل');S.roles=S.roles.filter(c=>c!==k);S.people.forEach(p=>{if(p.role===k)p.role=''});save();set();toast('حُذف '+k)}
+else if(a==='impS'||a==='impP')sheet(`<h3 style="margin:0 0 6px">استيراد</h3><textarea id="it" placeholder="1 Muhamad Ullah Janoor 784-1996-5667960-4">${a==='impP'?esc(PRE):''}</textarea><label>الشركة للجميع</label>${coSel('ic','',1)}<label>الدور للجميع</label>${roSel('ir','LABOR')}<div class="bar" style="margin-top:16px"><button class="btn" data-a="doimp">استيراد</button></div>`);
+else if(a==='doimp')imp();
+else if(a==='bk')sheet(`<textarea id="tx" readonly style="min-height:240px">${esc(JSON.stringify(S))}</textarea><div class="bar"><button class="btn" data-a="sh2">نسخ / مشاركة</button></div>`);
+else if(a==='rs')sheet(`<label>الصق النسخة الاحتياطية</label><textarea id="rt"></textarea><div class="bar"><button class="btn" data-a="dors">استرجاع</button></div>`);
+else if(a==='dors'){try{const o=JSON.parse($('#rt').value);if(!o||!Array.isArray(o.people)||!Array.isArray(o.companies)||!o.att||typeof o.att!=='object')throw 0;S=Object.assign({people:[],companies:[...DEF],roles:[...DEFR],att:{},nid:1},o);if(!Array.isArray(S.roles)||!S.roles.length)S.roles=[...DEFR];save();closeSh();toast('تم الاسترجاع');render()}catch(x){toast('نسخة غير صالحة')}}
+else if(a==='clr'){if(t.dataset.s){delete S.att[today];save();toast('تم المسح');render()}else{t.dataset.s=1;t.textContent='اضغط مرة أخرى للتأكيد';setTimeout(()=>{t.dataset.s='';t.textContent='مسح حضور اليوم'},3000)}}
+});
+try{const savedTheme=localStorage.getItem('gc-theme');if(savedTheme)document.documentElement.dataset.theme=savedTheme}catch(e){}
+
+// PWA bootstrap: offline cache, install prompt, online state and safe updates.
+(function(){
+ const banner=document.getElementById('installBanner');
+ const installBtn=document.getElementById('installBtn');
+ const dismiss=document.getElementById('dismissInstall');
+ const net=document.getElementById('netPill');
+ const status=document.getElementById('pwaStatus');
+ let deferred=null;
+ const standalone=()=>window.matchMedia('(display-mode: standalone)').matches||window.navigator.standalone===true;
+ function netState(){
+   if(!navigator.onLine){net.classList.add('show');net.textContent='غير متصل — يعمل محلياً'}
+   else{net.classList.remove('show')}
+ }
+ window.addEventListener('online',netState);
+ window.addEventListener('offline',netState);
+ netState();
+ window.addEventListener('beforeinstallprompt',e=>{
+   e.preventDefault();deferred=e;window.__pwaPrompt=e;
+   if(!standalone()&&!sessionStorage.getItem('hideInstall'))banner.classList.add('show');
+ });
+ window.addEventListener('appinstalled',()=>{
+   banner.classList.remove('show');window.__pwaPrompt=null;toast('تم تثبيت التطبيق بنجاح');
+ });
+ installBtn.addEventListener('click',()=>{
+   if(!deferred){toast('استخدم قائمة المتصفح ثم إضافة إلى الشاشة الرئيسية');return}
+   deferred.prompt();
+   deferred.userChoice.then(r=>{if(r.outcome==='accepted')banner.classList.remove('show');deferred=null;window.__pwaPrompt=null});
+ });
+ dismiss.addEventListener('click',()=>{banner.classList.remove('show');sessionStorage.setItem('hideInstall','1')});
+ if(standalone()&&status)status.textContent='حالة التطبيق: مثبت ويعمل كتطبيق مستقل';
+ else if(status)status.textContent=location.protocol==='https:'?'حالة التطبيق: جاهز للتثبيت':'حالة التطبيق: يحتاج استضافة HTTPS للتثبيت';
+ if('serviceWorker' in navigator && (location.protocol==='https:'||location.hostname==='localhost')){
+   window.addEventListener('load',()=>{
+     navigator.serviceWorker.register('./sw.js').then(reg=>{
+       if(status)status.textContent=standalone()?'حالة التطبيق: مثبت ويعمل دون إنترنت':'حالة التطبيق: جاهز للتثبيت والعمل دون إنترنت';
+       reg.addEventListener('updatefound',()=>{
+         const worker=reg.installing;
+         if(worker)worker.addEventListener('statechange',()=>{
+           if(worker.state==='installed'&&navigator.serviceWorker.controller)toast('يتوفر تحديث جديد — أعد فتح التطبيق');
+         });
+       });
+     }).catch(()=>{if(status)status.textContent='تعذر تفعيل التخزين دون إنترنت'});
+   });
+ }else if(status&&location.protocol!=='https:'&&location.hostname!=='localhost'){
+   status.textContent='يلزم HTTPS لتفعيل التثبيت والعمل دون إنترنت';
+ }
+})();
+
+render();
+</script></body></html>
